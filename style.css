@@ -1,0 +1,341 @@
+/* ============================= */
+/* Styles Généraux               */
+/* ============================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Comic Sans MS", cursive, sans-serif; /* Style cartoon fun */
+}
+
+body {
+    background: radial-gradient(circle at center, #3e2723, #5d4037, #3e2723); /* Marron dégradé */
+    color: #fff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ============================= */
+/* Titre Principal               */
+/* ============================= */
+.game-title {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ffd54f;
+    text-shadow: 0 0 8px #ff5722, 0 0 12px #ff9800;
+    background: rgba(62, 39, 35, 0.8);
+    padding: 6px 16px;
+    border-radius: 12px;
+    border: 2px solid #ff9800;
+    z-index: 1000;
+}
+
+.game-title img {
+    width: 80px;
+    height: auto;
+    margin-left: 10px;
+    vertical-align: middle;
+    filter: drop-shadow(0 0 8px #ff9800); /* glow plus marqué */
+}
+
+/* ============================= */
+/* Informations du Jeu           */
+/* ============================= */
+.game-info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 5px 10px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px #ff9800;
+}
+
+#toggle-music {
+    margin-left: 10px;
+    padding: 4px 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    background: #795548;
+    color: #fff;
+    transition: 0.3s;
+}
+
+#toggle-music:hover {
+    background: #5d4037;
+}
+
+/* ============================= */
+/* Conteneur du Jeu              */
+/* ============================= */
+.game-container {
+    width: 500px;
+    height: 600px;
+    border: 4px dashed #d9a441; /* effet cartoon doré */
+    border-radius: 20px;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to top, #4e342e, #6d4c41);
+    box-shadow: 0 0 25px #a1887f, 0 0 45px #d7ccc8;
+}
+
+/* ============================= */
+/* Vaisseau                      */
+/* ============================= */
+.spaceship {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: left 0.00001s ease-in-out;
+    filter: drop-shadow(0 0 8px #ffeb3b);
+    font-size: 2rem;
+}
+
+/* ============================= */
+/* Ennemi 💩                     */
+/* ============================= */
+.enemy {
+    width: 35px;
+    height: 35px;
+    font-size: 2rem;
+    text-align: center;
+    line-height: 35px;
+    position: absolute;
+    top: -40px;
+    border-radius: 50%;
+    text-shadow: 0 0 6px #ff5722, 0 0 10px #ff9800;
+}
+
+/* ============================= */
+/* Laser 🧻                      */
+/* ============================= */
+.laser {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    font-size: 1.5rem;
+    text-align: center;
+    line-height: 20px;
+    filter: drop-shadow(0 0 6px #fff59d);
+}
+
+/* ============================= */
+/* Étoiles → Mouches 🪰          */
+/* ============================= */
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: #8d6e63;
+    width: 8px;
+    height: 8px;
+    animation: buzz 2s infinite ease-in-out;
+}
+
+@keyframes buzz {
+    0%, 100% { transform: translateY(0); opacity: 0.7; }
+    50% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* ============================= */
+/* Menu de Départ                */
+/* ============================= */
+#start-menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(93, 64, 55, 0.95);
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 0 20px #ff9800;
+    z-index: 10;
+    animation: fadeIn 1s ease-in-out;
+}
+
+#start-menu h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #ffd54f;
+    text-shadow: 0 0 8px #ff5722;
+}
+
+#start-menu p {
+    margin-bottom: 15px;
+    color: #ffe0b2;
+}
+
+#start-menu button {
+    margin: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+    background: #795548;
+    color: #fff3e0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 0 10px #ffb300;
+}
+
+#start-menu button:hover {
+    background: #a1887f;
+    transform: scale(1.1);
+}
+
+/* ============================= */
+/* Scoreboard                    */
+/* ============================= */
+.scoreboard {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 220px;
+    background: rgba(121, 85, 72, 0.7);
+    border: 2px solid #ffb300;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 0 15px #ff9800;
+}
+
+.scoreboard h2 {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #ffe082;
+}
+
+.scoreboard table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #fff8e1;
+    font-size: 12px;
+}
+
+.scoreboard th,
+.scoreboard td {
+    padding: 4px;
+    text-align: center;
+    border-bottom: 1px solid #ffcc80;
+}
+
+/* ============================= */
+/* Game Over                     */
+/* ============================= */
+.game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5rem;
+    text-align: center;
+    background: rgba(62, 39, 35, 0.9);
+    padding: 20px 30px;
+    border-radius: 12px;
+    color: #ffe0b2;
+    z-index: 1000;
+    border: 2px solid #ff5722;
+}
+
+.game-over h2 {
+    margin: 0 0 10px 0;
+    color: #f44336;
+    text-shadow: 0 0 6px #ff9800;
+}
+
+.game-over p {
+    margin: 5px 0;
+}
+
+/* ============================= */
+/* Tutoriel (Contrôles du Jeu)   */
+/* ============================= */
+.tutorial {
+    position: fixed;
+    bottom: 15px;
+    left: 15px;
+    background: rgba(93, 64, 55, 0.9); /* marron cohérent avec le menu */
+    color: #ffe0b2; /* beige clair pour le texte */
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 220px;
+    z-index: 1000;
+    border: 2px solid #ffb300; /* doré comme le scoreboard */
+    box-shadow: 0 0 12px #ff9800; /* lueur orange cartoon */
+}
+
+.tutorial h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    text-align: left;
+    color: #ffd54f; /* jaune doré pour rappeler le titre */
+    text-shadow: 0 0 6px #ff5722;
+}
+
+.tutorial ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tutorial li {
+    margin: 4px 0;
+    color: #fff8e1;
+}
+
+/* ============================= */
+/* Animations Utilitaires        */
+/* ============================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -60%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.explosion {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, #ffcc00 0%, #5d4037 60%, transparent 100%);
+    border-radius: 50%;
+    animation: explode 0.4s ease-out forwards;
+    pointer-events: none;
+    z-index: 100;
+}
+
+@keyframes explode {
+    0% { transform: scale(0.5); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.8; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+/* ============================= */
+/* Logo du Jeu                   */
+/* ============================= */
+.game-logo {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+.game-logo img {
+    width: 90px;   /* ajuste la taille */
+    height: auto;
+    filter: drop-shadow(0 0 8px #ff9800); /* effet lumineux cartoon */
+}

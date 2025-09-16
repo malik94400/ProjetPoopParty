@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/ChatGPT_Image_11_sept._2025__14_27_34-removebg-preview.png">
+
+  <title>Poop Party</title>
+</head>
+<body>
+
+<audio id="bg-music" loop>
+  <source src="assets/bground.mp3" type="audio/mpeg">
+  Ton navigateur ne supporte pas l’audio.
+</audio>
+
+<audio id="gameover-sound">
+  <source src="assets/gameover.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="hit-sound">
+  <source src="assets/fart.mp3" type="audio/mpeg">
+</audio>
+
+<div class="game-logo">
+  <img src="assets/ChatGPT_Image_11_sept._2025__14_27_34-removebg-preview.png" alt="Logo Poop Party">
+</div>
+
+<div class="game-info">
+  <span id="timer">Time: 0</span>
+  <span id="score">Score: 0</span>
+  <button id="toggle-music">🔊 Son</button>
+</div>
+
+<div id="start-menu">
+  <h1>Poop Party</h1>
+  <p>Choose your difficulty:</p>
+  <button class="difficulty" data-speed="1">Easy</button>
+  <button class="difficulty" data-speed="1.2">Medium</button>
+  <button class="difficulty" data-speed="1.5">Hard</button>
+</div>
+<div class="game-container">
+  <div class="spaceship" id="spaceship"></div>
+  <div class="enemy" id="enemy"></div>
+</div>
+<div class="scoreboard" id="scoreboard">
+  <h2>Best Scores</h2>
+  <table>
+    <thead>
+    <tr>
+      <th>#</th>
+      <th>Score</th>
+      <th>Time</th>
+      <th>Difficulty</th>
+    </tr>
+    </thead>
+    <tbody id="score-list"></tbody>
+  </table>
+</div>
+<div class="tutorial" id="tutorial">
+  <h3>🎮 Contrôles</h3>
+  <ul>
+    <li><b>Q</b> ou <b>←</b> : Gauche</li>
+    <li><b>D</b> ou <b>→</b> : Droite</li>
+    <li><b>Z</b> ou <b>↑</b> : Tirer</li>
+  </ul>
+</div>
+
+<script type="module" src="dist/main.js"></script>
+
+</body>
+</html>
